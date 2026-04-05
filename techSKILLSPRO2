@@ -1,0 +1,87 @@
+S1) function caesarCipher(text, shiftValue) {
+  
+  shiftValue = ((shiftValue % 26) + 26) % 26;
+  
+  return text
+    .split("")
+    .map((char) => {
+      
+      if (char.match(/[a-z]/i)) {
+        let code = char.charCodeAt(0);
+        let base = code >= 65 && code <= 90 ? 65 : 97; // 65: 'A', 97: 'a'
+        
+        
+        let shifted = ((code - base + shiftValue) % 26) + base;
+        return String.fromCharCode(shifted);
+      }
+      
+      return char;
+    })
+    
+}
+
+console.log(caesarCipher("HELLO World!", 3));
+
+S2) 
+
+S3) if (counter === 2) {
+      const randomLetter = alphabet[Math.floor(Math.random() * alphabet.length)];
+      result += randomLetter;
+      counter = 0;
+    }
+
+S4) const alphabet = "abcdefghijklmnopqrstuvwxyz";
+function decrypt(encryptedMessage, shiftValue) {
+  let cleanedMessage = "";
+  
+  for (let i = 0; i < encryptedMessage.length; i++) {
+    if ((i + 1) % 3 !== 0) {
+      cleanedMessage += encryptedMessage[i];
+    }
+  }
+
+  
+  let decryptedMessage = "";
+  for (let char of cleanedMessage) {
+    let idx = alphabet.indexOf(char.toLowerCase());
+    if (idx === -1) {
+      decryptedMessage += char; // Keep non-alphabet characters
+      continue;
+    }
+    let newIdx = (idx - shiftValue + alphabet.length) % alphabet.length;
+    decryptedMessage += alphabet[newIdx];
+  }
+  return decryptedMessage;
+}
+
+S5) function decrypt(encryptedMessage, shiftValue) {
+  
+  let filtered = "";
+  for (let i = 0; i < encryptedMessage.length; i++) {
+    if ((i + 1) % 3 !== 0) {
+      filtered += encryptedMessage[i];
+    }
+  }
+
+  
+  let originalMessage = "";
+  for (let i = 0; i < filtered.length; i++) {
+    let charCode = filtered.charCodeAt(i);
+
+    
+    if (charCode >= 65 && charCode <= 90) {
+      originalMessage += String.fromCharCode(((charCode - 65 - shiftValue + 26) % 26) + 65);
+    } 
+    
+    else if (charCode >= 97 && charCode <= 122) {
+      originalMessage += String.fromCharCode(((charCode - 97 - shiftValue + 26) % 26) + 97);
+    } 
+    else {
+      originalMessage += filtered[i];
+    }
+  }
+
+  return originalMessage;
+}
+
+
